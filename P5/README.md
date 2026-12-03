@@ -53,6 +53,8 @@ El conjunto de datos de emociones no se incluye en el repositorio. El cuaderno d
 
 El conjunto tiene **5 emociones** (enfado, miedo, felicidad, tristeza y sorpresa), con imágenes de 48×48 píxeles y **perfectamente balanceado**:
 
+Se ha limitado el dataset ya que en el original habia una gran desbalanceo entre clases. Link del dataset utilizado: [dataset](https://www.kaggle.com/datasets/eliffirinci/emotions)
+
 | Conjunto | Imágenes por clase | Total |
 | :--- | :---: | :---: |
 | Entrenamiento | 3000 | 15000 |
@@ -72,14 +74,11 @@ Los clasificadores son un **KNN** (k = 11) y una **SVM con núcleo RBF**. Para l
 
 ### Resultados
 
-| Modelo | Exactitud en test |
-| :--- | :---: |
-| FaceNet + KNN | 0.42 |
-| LBP + SVM | 0.53 |
-| HOG + SVM | 0.55 |
-| FaceNet + SVM | 0.56 |
-| FaceNet + HOG + SVM | 0.60 |
-| **FaceNet + HOG + LBP + SVM** | **0.62** |
+<br>
+
+![Modelos](assets/Modelos.png)
+
+<br>
 
 Con cinco clases el azar da 0.20, así que el modelo final lo triplica. Los puntos que más destacan:
 
@@ -90,6 +89,11 @@ Con cinco clases el azar da 0.20, así que el modelo final lo triplica. Los punt
 - **Coste:** el modelo final tardó unos 43 minutos en entrenarse (con la búsqueda de parámetros) y unos 30 segundos en predecir las 4000 imágenes de test.
 
 El modelo final se guarda en `modelo_emociones_tri.joblib` junto con su normalizador y los parámetros de las características.
+
+<br>
+
+![Modelos](assets/Matriz.png)
+
 
 ### Prueba en tiempo real
 
